@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fox Hollow Logo Contest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Crimson+Text:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fox: #D4621A;
+    --dune: #E8D5A3;
+    --ink: #1C1A16;
+    --sand: #F5EDD8;
+    --navy: #1B2A3B;
+    --cream: #FAF4E8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Crimson Text', serif;
+    min-height: 100vh;
+    background-image: 
+      radial-gradient(ellipse at 20% 0%, rgba(212,98,26,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 100%, rgba(27,42,59,0.06) 0%, transparent 60%);
+  }
+
+  header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    border-bottom: 2px solid var(--fox);
+    position: relative;
+  }
+
+  .fox-icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: sway 3s ease-in-out infinite;
+  }
+
+  @keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    letter-spacing: 0.02em;
+    line-height: 1.1;
+    color: var(--navy);
+  }
+
+  h1 em {
+    color: var(--fox);
+    font-style: italic;
+  }
+
+  .tagline {
+    font-size: 1.2rem;
+    color: #5a5040;
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  .prize-banner {
+    background: var(--fox);
+    color: white;
+    text-align: center;
+    padding: 0.75rem 1rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+  }
+
+  .prize-banner span { font-style: italic; }
+
+  main { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem 4rem; }
+
+  /* Upload Section */
+  .upload-section {
+    background: white;
+    border: 2px solid var(--dune);
+    border-radius: 4px;
+    padding: 2rem;
+    margin-bottom: 3rem;
+    text-align: center;
+  }
+
+  .upload-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+    color: var(--navy);
+  }
+
+  .upload-section p { color: #6b5e45; margin-bottom: 1.5rem; font-size: 1.05rem; }
+
+  .upload-zone {
+    border: 2px dashed var(--fox);
+    border-radius: 4px;
+    padding: 2.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    position: relative;
+  }
+
+  .upload-zone:hover, .upload-zone.dragover { background: rgba(212,98,26,0.05); }
+
+  .upload-zone input[type="file"] {
+    position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+  }
+
+  .upload-zone-icon { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+  .upload-zone p { color: var(--fox); font-size: 1.1rem; margin: 0; }
+  .upload-zone small { color: #999; font-size: 0.85rem; }
+
+  .name-input {
+    display: flex; gap: 0.75rem; margin-top: 1.25rem; align-items: center;
+    flex-wrap: wrap; justify-content: center;
+  }
+
+  .name-input input {
+    flex: 1; min-width: 200px; max-width: 320px;
+    padding: 0.65rem 1rem;
+    border: 2px solid var(--dune);
+    border-radius: 4px;
+    font-family: 'Crimson Text', serif;
+    font-size: 1.05rem;
+    outline: none;
+    transition: border-color 0.2s;
+    background: var(--cream);
+  }
+
+  .name-input input:focus { border-color: var(--fox); }
+
+  .btn {
+    background: var(--fox);
+    color: white;
+    border: none;
+    padding: 0.65rem 1.5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: background 0.2s, transform 0.1s;
+    letter-spacing: 0.03em;
+  }
+
+  .btn:hover { background: #b8511a; }
+  .btn:active { transform: scale(0.98); }
+  .btn:disabled { background: #ccc; cursor: not-allowed; }
+
+  #preview-wrap { margin-top: 1rem; display: none; }
+  #preview-wrap img { max-height: 160px; border-radius: 4px; border: 2px solid var(--dune); }
+  #preview-wrap p { font-size: 0.9rem; color: #888; margin-top: 0.4rem; }
+
+  .toast {
+    position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(100px);
+    background: var(--navy); color: white; padding: 0.75rem 1.5rem;
+    border-radius: 4px; font-family: 'Playfair Display', serif;
+    transition: transform 0.3s; z-index: 100; text-align: center;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Gallery */
+  .gallery-header {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 1.5rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+
+  .gallery-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--navy);
+  }
+
+  .entry-count { color: #888; font-style: italic; }
+
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .card {
+    background: white;
+    border: 2px solid var(--dune);
+    border-radius: 4px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    animation: fadeUp 0.4s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.1); }
+
+  .card-img {
+    width: 100%; aspect-ratio: 1/1; object-fit: contain;
+    background: var(--sand); padding: 1rem;
+    cursor: pointer;
+  }
+
+  .card-body { padding: 1rem; }
+
+  .card-artist {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem; color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+
+  .card-artist em { color: #888; font-size: 0.85rem; font-style: normal; font-family: 'Crimson Text', serif; }
+
+  .vote-row { display: flex; align-items: center; gap: 0.75rem; }
+
+  .vote-btn {
+    background: none;
+    border: 2px solid var(--fox);
+    color: var(--fox);
+    padding: 0.4rem 1rem;
+    border-radius: 4px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+
+  .vote-btn:hover { background: var(--fox); color: white; }
+  .vote-btn.voted { background: var(--fox); color: white; }
+  .vote-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .vote-count { font-size: 1.1rem; color: var(--ink); }
+  .vote-count strong { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: var(--fox); }
+
+  .winner-crown { font-size: 1.2rem; }
+
+  .empty-state {
+    text-align: center; padding: 4rem 2rem;
+    color: #a09070; font-style: italic; font-size: 1.2rem;
+    grid-column: 1/-1;
+  }
+
+  /* Lightbox */
+  .lightbox {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+    display: none; align-items: center; justify-content: center;
+    z-index: 200; padding: 1rem;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 90vw; max-height: 90vh; object-fit: contain; border-radius: 4px; }
+  .lightbox-close {
+    position: absolute; top: 1rem; right: 1.5rem;
+    color: white; font-size: 2rem; cursor: pointer;
+    font-family: 'Playfair Display', serif; line-height: 1;
+  }
+
+  footer {
+    text-align: center; padding: 2rem;
+    color: #a09070; font-style: italic; font-size: 0.95rem;
+    border-top: 1px solid var(--dune);
+  }
+
+  @media(max-width: 480px) {
+    .gallery { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="fox-icon">🦊</span>
+  <h1>Fox <em>Hollow</em></h1>
+  <p class="tagline">The Official Logo Contest</p>
+</header>
+
+<div class="prize-banner">
+  🎣 Best logo wins a <span>big ole flatwing</span> — submit your entry & cast your vote
+</div>
+
+<main>
+  <!-- Upload -->
+  <section class="upload-section">
+    <h2>Submit Your Design</h2>
+    <p>Upload your Fox Hollow logo — best design for a sign & stationery takes home the prize.</p>
+    
+    <div class="upload-zone" id="dropZone">
+      <input type="file" id="fileInput" accept="image/*">
+      <span class="upload-zone-icon">📁</span>
+      <p>Drop your logo here or click to browse</p>
+      <small>PNG, JPG, or SVG • Max 5MB</small>
+    </div>
+
+    <div id="preview-wrap">
+      <img id="preview-img" src="" alt="Preview">
+      <p id="preview-name"></p>
+    </div>
+
+    <div class="name-input">
+      <input type="text" id="artistName" placeholder="Your name (optional)" maxlength="40">
+      <button class="btn" id="submitBtn" onclick="submitEntry()">Submit Entry →</button>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <div class="gallery-header">
+    <h2>The Entries</h2>
+    <span class="entry-count" id="entryCount"></span>
+  </div>
+
+  <div class="gallery" id="gallery">
+    <div class="empty-state">No entries yet — be the first to submit! 🦊</div>
+  </div>
+</main>
+
+<footer>Fox Hollow Beach House &nbsp;·&nbsp; May the best fox win</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close" onclick="closeLightbox()">×</span>
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── Storage (localStorage) ────────────────────────────────────────────────
+const ENTRIES_KEY = 'foxhollow_entries';
+const VOTES_KEY   = 'foxhollow_votes';   // { entryId: true } per browser
+
+function getEntries() {
+  try { return JSON.parse(localStorage.getItem(ENTRIES_KEY)) || []; }
+  catch { return []; }
+}
+
+function saveEntries(entries) {
+  localStorage.setItem(ENTRIES_KEY, JSON.stringify(entries));
+}
+
+function getMyVotes() {
+  try { return JSON.parse(localStorage.getItem(VOTES_KEY)) || {}; }
+  catch { return {}; }
+}
+
+function saveMyVotes(v) {
+  localStorage.setItem(VOTES_KEY, JSON.stringify(v));
+}
+
+// ─── File handling ──────────────────────────────────────────────────────────
+let selectedFile = null;
+
+const dropZone  = document.getElementById('dropZone');
+const fileInput = document.getElementById('fileInput');
+
+dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.classList.add('dragover'); });
+dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dragover'));
+dropZone.addEventListener('drop', e => {
+  e.preventDefault(); dropZone.classList.remove('dragover');
+  const f = e.dataTransfer.files[0];
+  if (f) handleFile(f);
+});
+
+fileInput.addEventListener('change', () => {
+  if (fileInput.files[0]) handleFile(fileInput.files[0]);
+});
+
+function handleFile(f) {
+  if (f.size > 5 * 1024 * 1024) { showToast('File too large — max 5MB'); return; }
+  selectedFile = f;
+  const reader = new FileReader();
+  reader.onload = e => {
+    document.getElementById('preview-img').src = e.target.result;
+    document.getElementById('preview-name').textContent = f.name;
+    document.getElementById('preview-wrap').style.display = 'block';
+  };
+  reader.readAsDataURL(f);
+}
+
+// ─── Submit ─────────────────────────────────────────────────────────────────
+function submitEntry() {
+  if (!selectedFile) { showToast('Please select an image first'); return; }
+  const btn = document.getElementById('submitBtn');
+  btn.disabled = true;
+  btn.textContent = 'Uploading…';
+
+  const name   = document.getElementById('artistName').value.trim() || 'Anonymous';
+  const reader = new FileReader();
+  reader.onload = e => {
+    const entry = {
+      id:       Date.now().toString(),
+      artist:   name,
+      imageData: e.target.result,
+      votes:    0,
+      ts:       new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+    };
+    const entries = getEntries();
+    entries.unshift(entry);
+    saveEntries(entries);
+    render();
+    showToast('Entry submitted! 🦊');
+    // reset
+    selectedFile = null;
+    fileInput.value = '';
+    document.getElementById('preview-wrap').style.display = 'none';
+    document.getElementById('artistName').value = '';
+    btn.disabled = false;
+    btn.textContent = 'Submit Entry →';
+  };
+  reader.readAsDataURL(selectedFile);
+}
+
+// ─── Vote ───────────────────────────────────────────────────────────────────
+function vote(id) {
+  const myVotes = getMyVotes();
+  if (myVotes[id]) { showToast('You already voted for this one!'); return; }
+
+  const entries = getEntries();
+  const entry = entries.find(e => e.id === id);
+  if (!entry) return;
+  entry.votes = (entry.votes || 0) + 1;
+  saveEntries(entries);
+
+  myVotes[id] = true;
+  saveMyVotes(myVotes);
+
+  render();
+  showToast('Vote cast! 🗳️');
+}
+
+// ─── Render ─────────────────────────────────────────────────────────────────
+function render() {
+  const entries  = getEntries();
+  const myVotes  = getMyVotes();
+  const gallery  = document.getElementById('gallery');
+  const countEl  = document.getElementById('entryCount');
+
+  countEl.textContent = entries.length === 0 ? '' :
+    entries.length === 1 ? '1 entry' : `${entries.length} entries`;
+
+  if (entries.length === 0) {
+    gallery.innerHTML = '<div class="empty-state">No entries yet — be the first to submit! 🦊</div>';
+    return;
+  }
+
+  // Sort by votes desc
+  const sorted = [...entries].sort((a, b) => (b.votes || 0) - (a.votes || 0));
+  const maxVotes = sorted[0].votes || 0;
+
+  gallery.innerHTML = sorted.map((e, i) => {
+    const isLeader = maxVotes > 0 && e.votes === maxVotes;
+    const voted    = myVotes[e.id];
+    return `
+    <div class="card" style="animation-delay:${i * 0.05}s">
+      <img class="card-img" src="${e.imageData}" alt="${e.artist}" 
+           onclick="openLightbox('${e.id}')" title="Click to enlarge">
+      <div class="card-body">
+        <div class="card-artist">
+          ${isLeader ? '<span class="winner-crown">👑</span> ' : ''}${escHtml(e.artist)}
+          <em>· ${e.ts}</em>
+        </div>
+        <div class="vote-row">
+          <button class="vote-btn ${voted ? 'voted' : ''}" onclick="vote('${e.id}')" ${voted ? 'disabled' : ''}>
+            🦊 ${voted ? 'Voted!' : 'Vote'}
+          </button>
+          <span class="vote-count"><strong>${e.votes || 0}</strong> vote${e.votes !== 1 ? 's' : ''}</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// ─── Lightbox ───────────────────────────────────────────────────────────────
+function openLightbox(id) {
+  const entry = getEntries().find(e => e.id === id);
+  if (!entry) return;
+  document.getElementById('lightbox-img').src = entry.imageData;
+  document.getElementById('lightbox').classList.add('open');
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('open');
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ─── Toast ───────────────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ─── Init ────────────────────────────────────────────────────────────────────
+render();
+</script>
+</body>
+</html>
